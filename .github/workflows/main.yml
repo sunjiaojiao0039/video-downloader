@@ -19,13 +19,12 @@ jobs:
           sudo apt install -y python3-pip
           pip3 install yt-dlp
 
-      - name: 下载李雪琴抖音视频（无水印）
+      - name: 下载李雪琴抖音视频
         run: |
           mkdir -p videos
           yt-dlp "https://www.douyin.com/@lixueqin666" \
             -o "videos/%(title)s.%(ext)s" \
-            --playlist-end 10 \
-            --no-watermark
+            --playlist-end 10
 
       - name: 提交视频到仓库
         run: |
