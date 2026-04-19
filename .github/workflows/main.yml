@@ -1,35 +1,7 @@
-name: 自动下载视频
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '0 8 * * *'
+permissions:
+  contents: write  # 授予写入权限
 
-jobs:
-  download_video:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: 安装下载工具
-        run: |
-          sudo apt update
-          sudo apt install -y python3-pip
-          pip3 install yt-dlp
-
-      - name: 下载李雪琴抖音视频
-        run: |
-          mkdir -p videos
-          yt-dlp "https://www.douyin.com/@lixueqin666" \
-            -o "videos/%(title)s.%(ext)s" \
-            --playlist-end 10
-
-      - name: 提交视频到仓库
-        run: |
-          git config --global user.name "auto"
-          git config --global user.email "auto@example.com"
-          git add videos/
-          git commit -m "自动下载视频 $(date +%Y-%m-%d)" || exit 0
-          git push https://${{ github.token }}@github.com/${{ github.repository }}.git HEAD:main
+steps:
+  - uses: actions/checkout@v4
+    with:
+      token: ${{ secrets.GITHUB_TOKEN }}  # 安全认证
